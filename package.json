@@ -1,0 +1,20 @@
+{
+  "name": "dio-nft-opensea-polygon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DIO lab: original ERC-721 NFT collection for Polygon Amoy testnet",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:amoy": "hardhat run scripts/deploy.js --network polygonAmoy",
+    "mint:amoy": "hardhat run scripts/mint-to-instructor.js --network polygonAmoy"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "dotenv": "^16.4.5",
+    "hardhat": "^2.22.17"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "5.0.2"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Genesis of Innovation #001",
+  "description": "A one-of-one digital artwork celebrating creativity, decentralization and the open possibilities of blockchain technology. Created as an educational NFT project for the DIO blockchain lab.",
+  "image": "ipfs://bafybeibukyeik5v6hkbgsl2hkg5d77b4z4cag63pudxc6bgaok6ubqzsr4",
+  "external_url": "https://github.com/gsasr/dio-nft-opensea-polygon",
+  "attributes": [
+    {
+      "trait_type": "Collection",
+      "value": "Genesis of Innovation"
+    },
+    {
+      "trait_type": "Edition",
+      "value": "Genesis"
+    },
+    {
+      "trait_type": "Token Standard",
+      "value": "ERC-721"
+    },
+    {
+      "trait_type": "Network Target",
+      "value": "Polygon"
+    },
+    {
+      "trait_type": "Artwork",
+      "value": "Original AI-assisted digital artwork"
+    },
+    {
+      "trait_type": "Edition Number",
+      "value": 1
+    }
+  ]
+}
