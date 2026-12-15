@@ -1,0 +1,119 @@
+name: Import DIO NFT project files
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/import-nft-project.yml]
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.repository == 'gsasr/dio-nft-opensea-polygon' && github.actor == 'gsasr'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+      - name: Import validated project files
+        shell: bash
+        env:
+          ART_URL: https://gateway.pinata.cloud/ipfs/bafybeibukyeik5v6hkbgsl2hkg5d77b4z4cag63pudxc6bgaok6ubqzsr4
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 2 --max-time 45 "$ART_URL" --output "$RUNNER_TEMP/nft-art.png"
+          python3 - <<'PYTHON'
+          import base64
+          import gzip
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          archive = """
+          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
+          S/ie+QDH2sbk0sf/AmgeWXMzLgAA
+          """
+          files = {Path(name): value.encode() for name, value in json.loads(gzip.decompress(base64.b64decode(archive))).items()}
+          image = (Path(os.environ["RUNNER_TEMP"]) / "nft-art.png").read_bytes()
+          if hashlib.sha256(image).hexdigest() != "a2e9662f208104efab958812a6d69d2057d3a4bd291ff09fb724e704014c1f95":
+              raise SystemExit("The public image does not match the original artwork.")
+          files[Path("assets/genesis-of-innovation-001.png")] = image
+          for path, content in files.items():
+              if path.exists() and path.read_bytes() != content:
+                  raise SystemExit(f"Refusing to overwrite a different file: {path}")
+          for path, content in files.items():
+              path.parent.mkdir(parents=True, exist_ok=True)
+              path.write_bytes(content)
+          PYTHON
+          git add -- .env.example .gitattributes .gitignore LICENSE contracts/GenesisOfInnovation.sol docs/blockchain-guide.md hardhat.config.js metadata/metadata.json package.json scripts/deploy.js scripts/mint-to-instructor.js test/GenesisOfInnovation.js assets/genesis-of-innovation-001.png
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish ERC-721 source, art and metadata'
+          git push origin HEAD:refs/heads/main
